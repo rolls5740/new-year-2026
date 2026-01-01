@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;600&display=swap');
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --void-bg: #050505;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: var(--void-bg);
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* UI Container */
+        .interface {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Button Style */
+        #launch-btn {
+            pointer-events: auto;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        #launch-btn:hover {
+            background: var(--neon-blue);
+            color: var(--void-bg);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.8);
+        }
+
+        /* Hidden Message Container */
+        .message-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            height: 100%; /* Full height to allow spacing */
+        }
+
+        h1 {
+            font-size: 12vw;
+            margin: 0;
+            line-height: 1;
+            background: linear-gradient(to right, #fff, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 0px 30px rgba(188, 19, 254, 0.6);
+            opacity: 0;
+            transform: scale(0.5);
+            animation: impact 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3vw;
+            letter-spacing: 15px;
+            color: #fff;
+            margin-top: 10px;
+            opacity: 0;
+            text-transform: uppercase;
+            animation: fadeUp 1s ease 1s forwards; 
+        }
+
+        /* The Message Body */
+        .message-body {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin-top: 40px;
+            line-height: 1.6;
+            letter-spacing: 1px;
+            text-align: center;
+            opacity: 0;
+            font-weight: 500;
+            animation: fadeUp 1.5s ease 2s forwards; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Footer / Credit Line */
+        .credit {
+            position: absolute;
+            bottom: 30px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5); /* Subtle grey */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInSlow 2s ease 4s forwards; /* Appears last */
+        }
+
+        /* Glitch Overlay */
+        .glitch-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes impact {
+            0% { opacity: 0; transform: scale(3) translateZ(100px); filter: blur(20px); }
+            100% { opacity: 1; transform: scale(1) translateZ(0); filter: blur(0); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInSlow {
+            from { opacity: 0; }
+            to { opacity: 0.6; }
+        }
+
+        @keyframes flash {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .sub-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        #pre-launch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 18vw; }
+            h2 { font-size: 1.5rem; letter-spacing: 5px; }
+            .message-body { font-size: 1rem; margin-top: 20px; padding: 0 10px; }
+            .credit { bottom: 15px; font-size: 0.7rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <canvas id="starfield"></canvas>
+
+    <div class="interface">
+        <div id="pre-launch">
+            <p class="sub-text">CURRENT YEAR: 2025</p>
+            <button id="launch-btn" onclick="initiateJump()">INITIATE JUMP</button>
+        </div>
+
+        <div class="message-container" id="post-launch">
+            <h1 id="year-text">2026</h1>
+            <h2 id="greet-text">HAPPY NEW YEAR</h2>
+            
+            <p class="message-body">
+                As this New Year begins, I wish peace, growth, and happiness for everyone. May we learn from the past, stay kind in the present, and move forward with hope. Let this year bring stronger bonds, new opportunities, and reasons to smile every day. Happy New Year to all—may it be simple, meaningful, and full of good moments. ✨
+            </p>
+
+            <div class="credit">Created by Ayushman Ghosal</div>
+        </div>
+    </div>
+
+    <div class="glitch-overlay" id="flash-bang"></div>
+
+    <script>
+        // --- STARFIELD LOGIC ---
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let stars = [];
+        let speed = 2; 
+        let isWarping = false;
+        
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Star {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = (Math.random() - 0.5) * width * 2; 
+                this.y = (Math.random() - 0.5) * height * 2;
+                this.z = Math.random() * width; 
+                this.pz = this.z; 
+            }
+            update() {
+                this.z = this.z - speed;
+                if (this.z < 1) {
+                    this.reset();
+                    this.z = width;
+                    this.pz = this.z;
+                }
+            }
+            draw() {
+                let sx = (this.x / this.z) * (width / 2) + (width / 2);
+                let sy = (this.y / this.z) * (height / 2) + (height / 2);
+                let px = (this.x / this.pz) * (width / 2) + (width / 2);
+                let py = (this.y / this.pz) * (height / 2) + (height / 2);
+                this.pz = this.z;
+                if (sx < 0 || sx > width || sy < 0 || sy > height) return;
+                
+                let r = Math.map(this.z, 0, width, 5, 0);
+                let opacity = Math.map(this.z, 0, width, 1, 0);
+
+                ctx.beginPath();
+                ctx.moveTo(px, py);
+                ctx.lineTo(sx, sy);
+                ctx.strokeStyle = isWarping ? `rgba(0, 243, 255, ${opacity})` : `rgba(255, 255, 255, ${opacity})`;
+                ctx.lineWidth = isWarping ? r * 2 : r;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+        }
+        Math.map = function(val, in_min, in_max, out_min, out_max) {
+            return (val - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+        }
+
+        for(let i = 0; i < 800; i++) { stars.push(new Star()); }
+
+        function animate() {
+            ctx.fillStyle = isWarping ? 'rgba(0, 0, 0, 0.2)' : 'rgba(5, 5, 5, 1)'; 
+            ctx.fillRect(0, 0, width, height);
+            stars.forEach(star => { star.update(); star.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // --- INTERACTION LOGIC ---
+        function initiateJump() {
+            const btn = document.getElementById('launch-btn');
+            const preLaunch = document.getElementById('pre-launch');
+            const postLaunch = document.getElementById('post-launch');
+            const flash = document.getElementById('flash-bang');
+            
+            btn.innerText = "HYPERSPACE ENGAGED...";
+            btn.style.borderColor = "#fff";
+            btn.style.color = "#fff";
+            isWarping = true;
+
+            let acceleration = setInterval(() => {
+                speed += 2;
+                if(speed > 80) { 
+                    clearInterval(acceleration);
+                    setTimeout(() => {
+                        flash.style.animation = "flash 1.5s ease-out forwards";
+                        preLaunch.style.display = "none";
+                        setTimeout(() => {
+                            speed = 0.5; 
+                            isWarping = false; 
+                            postLaunch.style.display = "flex";
+                            scrambleText(document.getElementById('year-text'), "2026");
+                        }, 200); 
+                    }, 1500); 
+                }
+            }, 50);
+        }
+
+        function scrambleText(element, finalText) {
+            let iterations = 0;
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890@#$%^&*";
+            const interval = setInterval(() => {
+                element.innerText = finalText.split("").map((letter, index) => {
+                    if(index < iterations) return finalText[index];
+                    return letters[Math.floor(Math.random() * letters.length)]
+                }).join("");
+                if(iterations >= finalText.length) clearInterval(interval);
+                iterations += 1/10; 
+            }, 30);
+        }
+    </script>
+</body>
+</html>
